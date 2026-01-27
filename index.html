@@ -1,29 +1,37 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Target Tabungan</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Target Tabungan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="tabungan.css">
 </head>
+
 <body>
 
 <header>
-    <h2>💰 Target Tabungan</h2>
+    <h3>💰 Target Tabungan</h3>
     <button id="darkToggle">🌙</button>
 </header>
 
 <main>
     <div class="card">
-        <input type="hidden" id="editIndex">
-        <input type="text" id="nama" placeholder="Nama Tabungan">
-        <input type="number" id="target" placeholder="Target Tabungan">
-        <button onclick="simpanTabungan()">Simpan</button>
+        <input id="nama" placeholder="Nama Tabungan">
+        <input id="target" placeholder="Target Tabungan">
+        <button class="primary" onclick="simpan()">Simpan</button>
     </div>
 
-    <div id="listTabungan"></div>
+    <div id="list"></div>
 </main>
 
-<script src="script.js"></script>
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+    <div class="modal-box">
+        <h3 id="modalTitle"></h3>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="target.js"></script>
 </body>
 </html>
