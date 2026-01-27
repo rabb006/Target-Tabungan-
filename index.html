@@ -1,12 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Document</title>
+    <meta charset="UTF-8">
+    <title>Target Tabungan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <p>Target Tabungan</p>
+
+<header>
+    <h2>💰 Target Tabungan</h2>
+    <button id="darkToggle">🌙</button>
+</header>
+
+<main>
+    <div class="card">
+        <input type="hidden" id="editIndex">
+        <input type="text" id="nama" placeholder="Nama Tabungan">
+        <input type="number" id="target" placeholder="Target Tabungan">
+        <button onclick="simpanTabungan()">Simpan</button>
+    </div>
+
+    <div id="listTabungan"></div>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
