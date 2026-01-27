@@ -1,100 +1,99 @@
-:root {
-    --primary: #4f46e5;
-    --bg: #f3f4f6;
-    --card: #ffffff;
-    --text: #111;
+:root{
+    --primary:#6366f1;
+    --secondary:#22c55e;
+    --danger:#ef4444;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text:#0f172a;
+    --sub:#64748b;
+}
+body.dark{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#f8fafc;
+    --sub:#94a3b8;
+}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:var(--bg);color:var(--text)}
+
+header{
+    background:linear-gradient(135deg,var(--primary),#4338ca);
+    color:white;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:0 0 20px 20px;
 }
 
-body.dark {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --text: #f8fafc;
+main{padding:16px;max-width:480px;margin:auto}
+
+.card,.tabungan,.modal-box{
+    background:var(--card);
+    padding:16px;
+    border-radius:18px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    margin-bottom:16px;
 }
 
-* {
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:10px;
+    border-radius:12px;
+    border:1px solid #cbd5f5;
+    background:transparent;
+    color:var(--text);
 }
 
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+button{
+    padding:12px;
+    border:none;
+    border-radius:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+.primary{background:var(--primary);color:white}
+
+.progress{
+    height:10px;
+    background:#e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+    margin:8px 0;
+}
+.progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,var(--secondary),#16a34a);
 }
 
-header {
-    background: var(--primary);
-    color: white;
-    padding: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+.actions{display:flex;gap:8px;margin-top:10px}
+.setor{background:#22c55e;color:white}
+.histori{background:#6366f1;color:white}
+.delete{background:#ef4444;color:white}
+.disabled{opacity:.5;pointer-events:none}
 
-header button {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 20px;
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
 }
+.hidden{display:none}
 
-main {
-    padding: 15px;
+.delete-box{text-align:center}
+.delete-icon{font-size:46px;margin-bottom:8px}
+.delete-actions{display:flex;gap:10px;margin-top:14px}
+.btn-cancel{
+    flex:1;
+    background:transparent;
+    border:1px solid var(--sub);
 }
-
-.card {
-    background: var(--card);
-    padding: 15px;
-    border-radius: 16px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    margin-bottom: 15px;
-}
-
-input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-}
-
-button {
-    padding: 12px;
-    width: 100%;
-    background: var(--primary);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-}
-
-.tabungan {
-    background: var(--card);
-    padding: 15px;
-    border-radius: 14px;
-    margin-bottom: 15px;
-}
-
-.progress {
-    height: 8px;
-    background: #ddd;
-    border-radius: 10px;
-    overflow: hidden;
-    margin: 8px 0;
-}
-
-.progress-bar {
-    height: 100%;
-    background: var(--primary);
-}
-
-.actions {
-    display: flex;
-    gap: 5px;
-    margin-top: 10px;
-}
-
-.actions button {
-    flex: 1;
-    font-size: 12px;
+.btn-delete{
+    flex:1;
+    background:linear-gradient(135deg,#ef4444,#b91c1c);
+    color:white;
 }
