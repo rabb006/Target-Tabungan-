@@ -1,72 +1,119 @@
-let tabungan = JSON.parse(localStorage.getItem("tabungan")) || [];
+let data = JSON.parse(localStorage.getItem("tabungan")) || [];
+const list = document.getElementById("list");
+const target = document.getElementById("target");
+const nama = document.getElementById("nama");
 
-const list = document.getElementById("listTabungan");
-const darkToggle = document.getElementById("darkToggle");
-
-darkToggle.onclick = () => {
+/* DARK MODE */
+darkToggle.onclick=()=>{
     document.body.classList.toggle("dark");
-    localStorage.setItem("dark", document.body.classList.contains("dark"));
-};
-
-if (localStorage.getItem("dark") === "true") {
-    document.body.classList.add("dark");
+    localStorage.setItem("dark",document.body.classList.contains("dark"));
 }
+if(localStorage.getItem("dark")=="true")document.body.classList.add("dark");
 
-function simpanTabungan() {
-    const nama = document.getElementById("nama").value;
-    const target = document.getElementById("target").value;
+/* FORMAT ANGKA */
+function formatAngka(n){
+    return new Intl.NumberFormat("id-ID").format(n);
+}
+function angka(str){
+    return Number(str.replace(/\./g,""));
+}
+target.oninput=()=>target.value=formatAngka(angka(target.value||"0"));
 
-    if (!nama || !target) return alert("Lengkapi data!");
+/* MODAL */
+function buka(judul,isi){
+    modalTitle.innerText=judul;
+    modalBody.innerHTML=isi;
+    modal.classList.remove("hidden");
+}
+function tutup(){modal.classList.add("hidden")}
 
-    tabungan.push({
-        nama,
-        target: parseInt(target),
-        saldo: 0,
-        histori: []
+/* SIMPAN */
+function simpan(){
+    if(!nama.value||!target.value)return alert("Lengkapi data");
+    data.push({
+        nama:nama.value,
+        target:angka(target.value),
+        saldo:0,
+        histori:[]
     });
-
-    localStorage.setItem("tabungan", JSON.stringify(tabungan));
-    tampilkan();
+    localStorage.setItem("tabungan",JSON.stringify(data));
+    nama.value=""; target.value="";
+    tampil();
 }
 
-function setor(index) {
-    const nominal = prompt("Masukkan jumlah setor:");
-    if (!nominal) return;
-
-    tabungan[index].saldo += parseInt(nominal);
-    tabungan[index].histori.push({
-        jumlah: parseInt(nominal),
-        tanggal: new Date().toLocaleDateString()
-    });
-
-    localStorage.setItem("tabungan", JSON.stringify(tabungan));
-    tampilkan();
+/* SETOR */
+function setor(i){
+    if(data[i].saldo>=data[i].target){
+        return alert("Target sudah tercapai 🎉");
+    }
+    buka("Setor Tabungan",`
+        <input id="nominal" placeholder="Nominal setor">
+        <button class="setor" style="width:100%" onclick="simpanSetor(${i})">Simpan</button>
+        <button style="width:100%;margin-top:8px" onclick="tutup()">Batal</button>
+    `);
+    nominal.oninput=()=>nominal.value=formatAngka(angka(nominal.value||"0"));
+}
+function simpanSetor(i){
+    const n=angka(nominal.value||"0");
+    const sisa=data[i].target-data[i].saldo;
+    if(n<=0)return alert("Nominal tidak valid");
+    if(n>sisa)return alert("Melebihi sisa target");
+    data[i].saldo+=n;
+    data[i].histori.push({j:n,t:new Date().toLocaleString("id-ID")});
+    localStorage.setItem("tabungan",JSON.stringify(data));
+    tutup(); tampil();
 }
 
-function tampilkan() {
-    list.innerHTML = "";
+/* HISTORI */
+function histori(i){
+    buka("Histori Setoran",
+        (data[i].histori.length
+        ? data[i].histori.map(h=>`
+            <p><b>Rp ${formatAngka(h.j)}</b><br><small>${h.t}</small></p>
+          `).join("")
+        : "<p>Belum ada histori</p>")
+        + `<button style="width:100%;margin-top:10px" onclick="tutup()">Tutup</button>`
+    );
+}
 
-    tabungan.forEach((t, i) => {
-        const persen = Math.min((t.saldo / t.target) * 100, 100);
-
-        list.innerHTML += `
-        <div class="tabungan">
-            <strong>${t.nama}</strong><br>
-            Rp ${t.saldo.toLocaleString()} / Rp ${t.target.toLocaleString()}
-            <div class="progress">
-                <div class="progress-bar" style="width:${persen}%"></div>
-            </div>
-            <small>${persen.toFixed(0)}%</small>
-
-            <div class="actions">
-                <button onclick="setor(${i})">Setor</button>
-                <button onclick="alert('${t.histori.map(h=>h.tanggal+' : Rp '+h.jumlah).join('\\n') || 'Belum ada histori'}')">
-                    Histori
-                </button>
+/* DELETE */
+function hapus(i){
+    buka("Hapus Tabungan",`
+        <div class="delete-box">
+            <div class="delete-icon">🗑️</div>
+            <p>Hapus <b>${data[i].nama}</b>?</p>
+            <div class="delete-actions">
+                <button class="btn-cancel" onclick="tutup()">Batal</button>
+                <button class="btn-delete" onclick="confirmHapus(${i})">Hapus</button>
             </div>
         </div>
-        `;
-    });
+    `);
+}
+function confirmHapus(i){
+    data.splice(i,1);
+    localStorage.setItem("tabungan",JSON.stringify(data));
+    tutup(); tampil();
 }
 
-tampilkan();
+/* RENDER */
+function tampil(){
+    list.innerHTML="";
+    data.forEach((t,i)=>{
+        const p=Math.min(t.saldo/t.target*100,100);
+        list.innerHTML+=`
+        <div class="tabungan">
+            <b>${t.nama}</b><br>
+            Rp ${formatAngka(t.saldo)} / Rp ${formatAngka(t.target)}
+            <div class="progress">
+                <div class="progress-bar" style="width:${p}%"></div>
+            </div>
+            <small>${p.toFixed(0)}%</small>
+            <div class="actions">
+                <button class="setor ${t.saldo>=t.target?'disabled':''}" onclick="setor(${i})">Setor</button>
+                <button class="histori" onclick="histori(${i})">Histori</button>
+                <button class="delete" onclick="hapus(${i})">Hapus</button>
+            </div>
+        </div>`;
+    });
+}
+tampil();
